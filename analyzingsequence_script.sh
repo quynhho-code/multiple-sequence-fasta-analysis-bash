@@ -3,7 +3,7 @@
 
 set -euo pipefail
 
-input="SARS_CoV_2.fasta"
+input="multiple_sequence.fasta"
 backup="sequence_backup.fasta"
 seqfile="sequence_backup.txt"
 report="report_summary.txt"
@@ -26,21 +26,21 @@ awk '{sub(/\r$/, "")}
 
 #Create a report summary file
 touch report_summary.txt
-printf "Report on SARS_CoV_2 genome sequences\n" > "$report"
+printf "Report on random genome sequences\n" > "$report"
 
 #Parse the seqfile
 grep -v "^>" "$backup" > "$seqfile"
 
 #Count the total sequences
 sequencecount=$(grep -c ">" "$backup")
-printf "Number of sequences: %s\n" "${sequencecount}" >> "$report"
+printf "\nNumber of sequences: %s\n" "${sequencecount}" >> "$report"
 
 #Get the sequence length
-printf "Each sequence length:\n" >> "$report"
+printf "\nEach sequence length:\n" >> "$report"
 awk '{printf "Sequence %d: %d\n", NR, length($0)}' "$seqfile" >> "$report"
 
 #Calculate total base pairs (number & % of AT & CG)
-printf "Base composition: \n" >> "$report"
+printf "\nBase composition: \n" >> "$report"
 awk '{
     s = toupper($0)
     countA = gsub("[Aa]", "", s)
@@ -58,7 +58,7 @@ awk '{
     "$seqfile" >> "$report"
 
 #Extract sequencing by getting the number of motifs for each sequence
-printf "Motif %s hits count:\n" "$motif" >> "$report"
+printf "\nMotif %s hits count:\n" "$motif" >> "$report"
 awk -v motif="$motif" '{
     s = toupper($0)
     hits = 0
