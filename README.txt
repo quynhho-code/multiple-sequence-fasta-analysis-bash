@@ -4,7 +4,7 @@
 Use Bash command lines to download a multiple sequences fasta file. Build a Bash script to create a backup file, remove the headers, and copy the sequences into a backup file. Count the number of sequences and its length, calculate AT and CG content, and get the number of motif hits for each sequence. Create a report and summary file that contains the analysis.
 
 # Core Workflow:
-SARS_CoV_2 genome multiple sequences
+Genome multiple sequences fasta file
 -> Remove headers
 -> Get the number of sequences
 -> Count the sequence length
